@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>머니계산소 — 복비·취득세·전세대출·부가세·월급 실수령액 무료 계산기</title>
+<meta name="description" content="부동산 중개보수와 취득세, 전세대출 이자·전월세 전환, 부가가치세, 월급 실수령액·연말정산 환급을 2026년 현행 요율로 계산하는 무료 도구입니다. 회원가입·앱 설치 없이 브라우저에서 바로 계산합니다.">
+<link rel="canonical" href="https://gjdltjr-a11y.github.io/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b63c5">
+<meta name="author" content="머니계산소">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니계산소">
+<meta property="og:title" content="머니계산소 — 복비·취득세·전세대출·부가세·월급 실수령액 무료 계산기">
+<meta property="og:description" content="2026년 현행 법령·요율로 계산하는 무료 계산기 모음. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://gjdltjr-a11y.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b63c5'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gjdltjr-a11y.github.io/#website",
+      "name": "머니계산소",
+      "alternateName": "MoneyCalc",
+      "url": "https://gjdltjr-a11y.github.io/",
+      "inLanguage": "ko",
+      "description": "부동산 거래 비용과 금융 이자를 법령·표준 요율로 계산하는 무료 계산기 모음"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://gjdltjr-a11y.github.io/#org",
+      "name": "머니계산소",
+      "url": "https://gjdltjr-a11y.github.io/",
+      "email": "gjdltjr888@gmail.com"
+    }
+  ]
+}
+</script>
+<style>
+:root{--blue:#0b63c5;--blue-d:#084a95;--ink:#111a24;--muted:#5a6773;--line:#e2e8f0;--bg:#f6f9fc;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:50}
+.skip-link:focus{left:8px;top:8px;border:1px solid var(--blue);border-radius:8px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+header.site .bar{display:flex;align-items:center;gap:16px;justify-content:space-between;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;font-size:17px;font-weight:800}
+.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+nav.main{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:600}
+nav.main a{color:#36414d}
+.hero{padding:56px 0 34px;background:linear-gradient(180deg,#eef5ff 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.32;margin:0 0 14px;letter-spacing:-.02em}
+.hero p.lead{margin:0 0 22px;color:#3a4754;font-size:17px;max-width:720px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-d);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #c7dbf3}
+.btn.ghost:hover{background:#f2f8ff;text-decoration:none}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin:26px 0 0;padding:0;list-style:none;color:#3a4754;font-size:14px}
+.facts li::before{content:"✓";color:var(--blue);font-weight:800;margin-right:6px}
+section{padding:44px 0}
+section h2{font-size:clamp(21px,2.6vw,27px);margin:0 0 8px;letter-spacing:-.01em}
+section h2 + p.sub{margin:0 0 24px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;color:#4b5764;font-size:14.5px}
+.card .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px}
+.tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--blue);background:#e8f1fd;border-radius:999px;padding:3px 9px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+caption{text-align:left;font-size:13px;color:var(--muted);padding:0 0 8px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f6fc;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:700;font-size:15.5px}
+.faq p{margin:10px 0 0;color:#3f4b57;font-size:14.5px}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:18px 20px;color:#3f4b57;font-size:14.5px}
+.note p{margin:0 0 10px}
+.note p:last-child{margin:0}
+footer.site{border-top:1px solid var(--line);background:#fff;padding:32px 0 40px;font-size:14px;color:#4b5764}
+footer.site .cols{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+footer.site h4{margin:0 0 8px;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+footer.site ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer.site .legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);color:#66727e;font-size:13px}
+.ad-slot{margin:26px auto;max-width:970px;border:1px dashed #c7d6e6;border-radius:10px;padding:14px;text-align:center;color:#8390a0;font-size:12px;letter-spacing:.06em;background:#fff}
+@media (max-width:640px){nav.main{gap:10px;font-size:13px}.hero{padding:38px 0 26px}section{padding:34px 0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="머니계산소 홈">
+      <span class="mark" aria-hidden="true">₩</span>
+      <span>머니계산소<small>MONEY CALCULATORS</small></span>
+    </a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="/money-calculators/">계산기 6종</a>
+      <a href="/money-calculators/jeonse.html">전세대출·전월세</a>
+      <a href="/money-calculators/vat.html">부가세</a>
+      <a href="/money-calculators/salary.html">월급·연말정산</a>
+      <a href="/money-calculators/fortune.html">운세·타로</a>
+      <a href="/money-calculators/contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>복비·세금·대출·월급,<br>30초에 계산하는 무료 도구</h1>
+      <p class="lead">머니계산소는 부동산 거래 비용과 금융 이자를 법령·고시의 표준 요율로 계산하는 무료 계산기 모음입니다. 회원가입도, 앱 설치도 필요 없습니다. 입력한 금액은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="/money-calculators/">계산기 바로 쓰기</a>
+        <a class="btn ghost" href="/money-calculators/#guides">요율 기준과 해설 보기</a>
+      </div>
+      <ul class="facts">
+        <li>2026년 현행 법령·요율 기준</li>
+        <li>입력값 서버 전송 없음</li>
+        <li>PC·모바일 모두 무료</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>무료 계산기 6종</h2>
+      <p class="sub">계산기마다 근거 법령과 기준일을 함께 적어 두었습니다.</p>
+      <div class="grid">
+        <a class="card" href="/money-calculators/#calc-fee">
+          <span class="tag">부동산</span>
+          <h3>중개보수(복비)·취득세</h3>
+          <p>매매·전세·월세 계약에서 내는 중개보수 상한액과, 주택 취득세·지방교육세·농어촌특별세를 함께 계산합니다.</p>
+          <span class="go">계산하기 →</span>
+        </a>
+        <a class="card" href="/money-calculators/jeonse.html">
+          <span class="tag">대출</span>
+          <h3>전세대출 이자·전월세 전환</h3>
+          <p>전세대출의 월 이자와 보증료, 그리고 보증금을 월세로 돌릴 때의 전환 월세를 법정 전환율과 함께 봅니다.</p>
+          <span class="go">계산하기 →</span>
+        </a>
+        <a class="card" href="/money-calculators/vat.html">
+          <span class="tag">사업</span>
+          <h3>부가가치세 예상 납부세액</h3>
+          <p>업종별 부가가치율과 매출·매입 세액을 넣어 부가세 신고 때 낼 세액을 미리 가늠합니다.</p>
+          <span class="go">계산하기 →</span>
+        </a>
+        <a class="card" href="/money-calculators/salary.html">
+          <span class="tag">급여</span>
+          <h3>월급 실수령액·연말정산</h3>
+          <p>4대보험과 소득세를 뺀 실수령액, 그리고 연말정산 환급·추납 예상액을 계산합니다.</p>
+          <span class="go">계산하기 →</span>
+        </a>
+        <a class="card" href="/money-calculators/#calc-loan">
+          <span class="tag">금융</span>
+          <h3>대출 상환액·예금 이자</h3>
+          <p>원리금균등·원금균등·만기일시 세 방식의 월 상환액과 총이자, 예금·적금의 세후 이자를 비교합니다.</p>
+          <span class="go">계산하기 →</span>
+        </a>
+        <a class="card" href="/money-calculators/fortune.html">
+          <span class="tag">생활</span>
+          <h3>2027 운세·타로</h3>
+          <p>새해 재물운과 일·관계 흐름을 가볍게 살펴보는 무료 콘텐츠입니다. 재미로만 봐 주세요.</p>
+          <span class="go">보러 가기 →</span>
+        </a>
+      </div>
+      <div class="ad-slot">AD — 광고 영역</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>계산 기준과 출처</h2>
+      <p class="sub">숫자는 법령 원문과 고시를 기준으로 삼고, 요율이 바뀌면 업데이트 날짜와 함께 고칩니다.</p>
+      <table>
+        <caption>계산기별 근거 법령과 기준일 (2026년 12월 기준)</caption>
+        <thead>
+          <tr><th>계산기</th><th>근거</th><th>기준</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>중개보수</td><td>공인중개사법 제32조, 시행규칙 제20조·별표1 (2021.10.19 개정)</td><td>2026년 현행</td></tr>
+          <tr><td>취득세</td><td>지방세법 제11조·제13조의2·제151조, 농어촌특별세법 제4·5조, 지방세특례제한법 제36조의3</td><td>2026년 현행</td></tr>
+          <tr><td>대출 상환액</td><td>원리금균등·원금균등·만기일시 상환 공식</td><td>금리·기간은 입력값</td></tr>
+          <tr><td>예금·적금</td><td>소득세법 제129조(이자소득세 14%), 지방세법 제103조의3(지방소득세 1.4%)</td><td>세율 15.4%</td></tr>
+          <tr><td>전세대출·전월세 전환</td><td>주택임대차보호법 제7조의2, 소득세법 제52조④</td><td>기준금리 3.25% (2026.11.26)</td></tr>
+          <tr><td>부가가치세</td><td>부가가치세법 제63조, 시행령 제111조②·제69조①</td><td>2026년 현행</td></tr>
+          <tr><td>월급·연말정산</td><td>소득세법 제47조·제50조·제55조·제59조의4, 2026년 4대보험 요율</td><td>2026년 귀속</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:16px 0 0;font-size:14px;color:#4b5764">계산식과 근거를 더 자세히 정리한 페이지는 <a href="/money-calculators/about.html#basis">계산 기준과 출처</a>에서 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <p class="sub">계산기를 쓰기 전에 가장 많이 받는 질문 다섯 가지입니다.</p>
+      <div class="faq">
+        <details open>
+          <summary>계산 결과와 실제 고지서 금액이 다른 이유는 무엇인가요?</summary>
+          <p>계산기는 법령이 정한 표준 요율과 일반적인 조건을 기준으로 삼습니다. 실제 금액은 시·도 조례, 지자체 감면, 시가표준액, 금융기관 약정, 반올림·절사 방식에 따라 달라질 수 있습니다. 신고·납부 금액은 위택스나 관할 지자체 고지, 계약 금액은 약정서를 기준으로 확인해 주세요.</p>
+        </details>
+        <details>
+          <summary>회원가입이나 앱 설치가 필요한가요?</summary>
+          <p>필요 없습니다. 브라우저에서 바로 계산하고 결과를 복사할 수 있습니다. 계산에 입력한 금액은 서버로 보내지 않고 그 자리에서만 처리합니다.</p>
+        </details>
+        <details>
+          <summary>중개보수를 상한요율보다 많이 냈다면 돌려받을 수 있나요?</summary>
+          <p>법정 상한요율을 넘겨 받은 중개보수는 초과분을 반환받을 수 있습니다. 영수증과 중개대상물 확인·설명서를 챙긴 뒤 개업공인중개사에게 반환을 요구하고, 응하지 않으면 중개사무소 등록 관청(시·군·구)에 신고할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>요율이 바뀌면 언제 반영되나요?</summary>
+          <p>법령·고시 원문을 확인한 뒤 계산식과 안내문을 함께 고치고, 페이지에 기준일을 적습니다. 기준일은 계산기 아래와 ‘계산 기준과 출처’ 페이지에서 확인할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>계산기는 무료인데 운영은 어떻게 하나요?</summary>
+          <p>서버와 도메인 비용을 광고 수익으로 충당합니다. 광고는 콘텐츠와 분리해 ‘AD’로 표시하고, 광고 때문에 계산 결과나 안내 문구를 바꾸지 않습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>만들고 관리하는 사람</h2>
+      <p class="sub">현장에서 쓰는 계산을 직접 만들어 검수합니다.</p>
+      <div class="note">
+        <p>머니계산소는 서울 영등포·관악 일대에서 부동산 중개업을 하는 운영자가 직접 만들고 관리합니다. 계약 현장에서 복비와 취득세를 매번 다시 계산하던 일이 번거로워 계산기를 만들었고, 지금은 전세대출·부가세·월급 실수령액까지 범위를 넓혔습니다.</p>
+        <p>요율과 세율은 법령·고시 원문을 확인해 반영하고, 오류를 발견하면 문의 페이지로 알려 주신 내용을 확인해 계산식과 안내문을 함께 고칩니다. 계산 결과는 참고값이며 법률·세무 자문이 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>머니계산소</h4>
+        <p style="margin:0;max-width:420px">부동산 거래 비용과 금융 이자를 법령·표준 요율로 계산하는 무료 도구입니다. 계산 결과는 참고용이며 법적·세무적 효력이 없습니다.</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="/money-calculators/">계산기 6종</a></li>
+          <li><a href="/money-calculators/jeonse.html">전세대출·전월세</a></li>
+          <li><a href="/money-calculators/vat.html">부가세</a></li>
+          <li><a href="/money-calculators/salary.html">월급·연말정산</a></li>
+          <li><a href="/money-calculators/fortune.html">운세·타로</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="/money-calculators/about.html">사이트 소개</a></li>
+          <li><a href="/money-calculators/about.html#basis">계산 기준과 출처</a></li>
+          <li><a href="/money-calculators/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/money-calculators/contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p style="margin:0 0 6px">© 2026 머니계산소 · MoneyCalc · 문의 gjdltjr888@gmail.com</p>
+      <p style="margin:0">최종 업데이트 2026년 12월 12일 · 계산 결과의 이용과 판단에 대한 책임은 이용자에게 있습니다.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
